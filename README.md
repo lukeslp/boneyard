@@ -2,6 +2,8 @@
 
 Boneyard is a local-only archive analysis project for examining personal exports without altering the source material or sending archive contents to external services. It is intended to produce reviewable summaries, structured findings, provenance records, and optional candidate drafts while keeping Luke Steuber in control of every consequential action.
 
+[![Read the guide](https://img.shields.io/badge/Read-Guide-2563eb?style=flat-square)](#workflow) [![MIT code license](https://img.shields.io/badge/Code-MIT-181717?style=flat-square)](LICENSE) [![Luke Steuber collection](https://img.shields.io/badge/Luke_Steuber-Collection-181717?style=flat-square)](https://github.com/lukeslp)
+
 ## Safety model
 
 Archives are sensitive. They may contain plaintext credentials, access tokens, private conversations, or other material that should never enter source control, logs, prompts, telemetry, or network requests.
@@ -111,3 +113,10 @@ Speech-language pathologist · Linguist · Product nerd · Occasional code greml
 ## License
 
 This project is available under the [MIT License](LICENSE). Have fun, keep the copyright notice intact, give credit where it is due, and understand that the software is provided without warranty.
+
+## Around here
+
+[Luke Steuber](https://github.com/lukeslp) · [Data Poems](https://github.com/data-poems) · [Ambient Time](https://github.com/ambient-time) · [Actually Useful AI](https://github.com/actually-useful-ai) · [One Impossible Thing](https://github.com/one-impossible-thing)
+
+Made by [Luke Steuber](https://lukesteuber.com). Questions or collaboration:
+[luke@lukesteuber.com](mailto:luke@lukesteuber.com).
