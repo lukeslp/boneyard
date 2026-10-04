@@ -1,0 +1,4 @@
+# Synthetic canaries used by privacy tests; reviewed on 2026-10-03.
+tests/test_text_privacy.py:generic-api-key:130
+tests/test_text_privacy.py:generic-api-key:144
+tests/test_pipeline.py:generic-api-key:29

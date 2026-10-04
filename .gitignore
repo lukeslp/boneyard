@@ -1,0 +1,64 @@
+# Sensitive archive inputs and extraction workspaces
+claude-export-forced/
+archives/
+archive/
+imports/
+input/
+inputs/
+extracted/
+workspace/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.tbz2
+*.tar.xz
+*.txz
+*.7z
+*.rar
+*.mbox
+
+# Generated analysis, evidence, reports, and candidate drafts
+analysis-output/
+output/
+outputs/
+reports/
+evidence/
+candidates/
+*.jsonl
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+secrets*.json
+
+# Python environments, caches, builds, and test artifacts
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+
+# Local tools and operating-system files
+.DS_Store
+*.log
+*.tmp
+*.swp
+.idea/
+.vscode/
