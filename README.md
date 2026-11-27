@@ -113,10 +113,3 @@ Speech-language pathologist · Linguist · Product nerd · Occasional code greml
 ## License
 
 This project is available under the [MIT License](LICENSE). Have fun, keep the copyright notice intact, give credit where it is due, and understand that the software is provided without warranty.
-
-## Around here
-
-[Luke Steuber](https://github.com/lukeslp) · [Data Poems](https://github.com/data-poems) · [Ambient Time](https://github.com/ambient-time) · [Actually Useful AI](https://github.com/actually-useful-ai) · [One Impossible Thing](https://github.com/one-impossible-thing)
-
-Made by [Luke Steuber](https://lukesteuber.com). Questions or collaboration:
-[luke@lukesteuber.com](mailto:luke@lukesteuber.com).
