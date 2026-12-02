@@ -1,8 +1,6 @@
 # Boneyard
 
-Boneyard is a local-only archive analysis project for examining personal exports without altering the source material or sending archive contents to external services. It is intended to produce reviewable summaries, structured findings, provenance records, and optional candidate drafts while keeping Luke Steuber in control of every consequential action.
-
-[![Read the guide](https://img.shields.io/badge/Read-Guide-2563eb?style=flat-square)](#workflow) [![MIT code license](https://img.shields.io/badge/Code-MIT-181717?style=flat-square)](LICENSE) [![Luke Steuber collection](https://img.shields.io/badge/Luke_Steuber-Collection-181717?style=flat-square)](https://github.com/lukeslp)
+Boneyard is a local Python CLI for analyzing Claude exports without altering the source material or sending archive contents to external services. I use it to produce private, evidence-linked review drafts and structured summaries for manual review.
 
 ## Safety model
 
@@ -20,6 +18,17 @@ If a credential is discovered, stop exposing it, record only a redacted finding,
 
 ## Workflow
 
+Python 3.12 or newer is required. The input must be an extracted directory with `conversations.json` at its root, containing a JSON array of conversation objects with `chat_messages` arrays. Optional inputs are `memories.json`, `users.json`, `projects/*.json`, and `design_chats/*.json`:
+
+```text
+read-only-archive/
+  conversations.json       # required
+  memories.json            # optional
+  users.json               # optional
+  projects/*.json          # optional
+  design_chats/*.json      # optional
+```
+
 1. Create and activate a local virtual environment.
 2. Install the project in editable mode.
 3. Run the CLI against a read-only archive path and an explicit output path.
@@ -28,7 +37,7 @@ If a credential is discovered, stop exposing it, record only a redacted finding,
 6. Run the test suite before accepting code changes.
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
 boneyard-knowledge /path/to/read-only-archive analysis-output
@@ -39,6 +48,13 @@ The module entry point is equivalent:
 
 ```bash
 python -m boneyard_knowledge.cli /path/to/read-only-archive analysis-output
+```
+
+To run directly from a source checkout without installing the package or dependencies:
+
+```bash
+PYTHONPATH=src python3 -m boneyard_knowledge.cli /path/to/read-only-archive analysis-output
+PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
 The CLI fails closed if the output overlaps the immutable source directory. It makes no network requests and re-hashes every inventoried source JSON file before writing output.
@@ -79,11 +95,11 @@ The implemented Python package uses a deterministic, dependency-free pipeline:
 - `outputs.py` writes HTML-escaped deterministic JSON/Markdown and normalized SQLite using a private output directory, owner-only files, exclusive temporary files, and symlink rejection.
 - Synthetic tests cover source-hash revalidation, evidence eligibility, causal tool windows, nested design chats, secret/PII/markup canaries, source/output symlinks, path safety, and clean-room reproducibility.
 
-An interactive Cursor Canvas presents aggregate findings without raw conversation text or personal identifiers.
+The repository ships the CLI and synthetic tests. It does not include an interactive Canvas or other visualization interface.
 
-## Current baseline
+## Verification and limits
 
-The July 2026 export contains 762 standard/design conversations, 5,768 messages, and 3,467 tool calls. Version 0.2.0 produced 315 review drafts: 179 ideas, 86 tools, 40 resources, 7 skill recipes, and 3 memory preferences. All 16 synthetic tests pass, source JSON hashes remain unchanged, SQLite integrity passes, and the post-run JSON/Markdown/SQLite canary scans have zero matches.
+The repository includes 16 synthetic tests covering privacy, parsing, pipeline integration, and reproducibility. No real archive or full-archive baseline artifacts are included, so archive-specific counts and results cannot be verified from this checkout.
 
 Known limitations:
 
@@ -94,21 +110,6 @@ Known limitations:
 - Candidate drafts require human review; confidence scores are triage aids, not truth estimates.
 
 See [PROJECT_PLAN.md](PROJECT_PLAN.md) for the staged roadmap.
-
-## Author and maintainer
-
-**Luke “Luke” Steuber**  
-Speech-language pathologist · Linguist · Product nerd · Occasional code gremlin
-
-- Website: <https://lukesteuber.com>
-- Playground: <https://assisted.site>
-- Email: <luke@lukesteuber.com>
-- Bluesky: <https://bsky.app/profile/lukesteuber.com>
-- LinkedIn: <https://www.linkedin.com/in/lukesteuber/>
-- GitHub: <https://github.com/lukeslp>
-- Ollama models: <https://ollama.com/coolhand>
-- Newsletter: <https://lukesteuber.substack.com/>
-- Tip jar: <https://usefulai.lemonsqueezy.com/buy/bf6ce1bd-85f5-4a09-ba10-191a670f74af>
 
 ## License
 
