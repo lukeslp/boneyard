@@ -2,7 +2,18 @@
 
 All notable changes to Boneyard are documented here.
 
-## [0.2.0] — 2026-07-11
+## [Unreleased]
+
+### Documentation
+
+- Describe the shipped CLI, Python 3.12+ requirement, and extracted `conversations.json` input layout.
+- Remove badges and the author footer, correct Canvas claims, and remove unverifiable full-archive baseline claims.
+
+### CI
+
+- Add a workflow for the existing synthetic tests with read-only repository permissions and no secrets or dependency installation.
+
+## [0.2.0] - 2026-07-11
 
 ### Changed
 
@@ -11,7 +22,6 @@ All notable changes to Boneyard are documented here.
 - Added source paths, hashes, JSON pointers, parser versions, transformations, and redaction status to evidence.
 - Replaced raw record identifiers with deterministic pseudonyms and reduced evidence timestamps to dates.
 - Marked contradiction analysis explicitly as `not_evaluated`.
-- Expanded Canvas semantics, chart-data parity, source captions, responsiveness, and category-screening disclosures.
 
 ### Security
 
@@ -24,11 +34,10 @@ All notable changes to Boneyard are documented here.
 
 ### Verification
 
-- Sixteen synthetic tests pass.
-- Full archive rerun preserves all 12 source JSON hashes.
-- JSON, Markdown, SQLite text, and temporary-file canary scans report zero matches.
+- The 16 synthetic tests cover privacy canaries, source-hash revalidation, evidence eligibility, pipeline output, and reproducibility.
+- No real archive or baseline artifacts are tracked; full-archive verification is outside this source-only repository.
 
-## [0.1.0] — 2026-07-11
+## [0.1.0] - 2026-07-11
 
 ### Added
 
@@ -39,7 +48,6 @@ All notable changes to Boneyard are documented here.
 - Provider credential, generic secret, bearer token, private-key, connection-string, email, and phone screening.
 - Evidence-linked draft candidates for memories, skills, resources, tools, ideas, and possible open work.
 - Private JSON, Markdown, and SQLite outputs with owner-only permissions.
-- Interactive Cursor Canvas covering activity, themes, tools, loops, candidate drafts, and methodological limits.
 - Synthetic integration, privacy, evidence-eligibility, nested-parser, and clean-room reproducibility tests.
 
 ### Safety
